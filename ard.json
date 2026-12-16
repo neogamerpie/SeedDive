@@ -10,7 +10,8 @@
         "SeedDive 在 Mac 上如何配置豆包并且只共享 FixtureApp？",
         "为什么我装了 SeedDive，权限列表里显示 Freefall？",
         "How can I verify what happened in the four-turn Doubao Seed test on macOS?",
-        "How do I distinguish Guide from Background and stop listening in SeedDive?"
+        "How do I distinguish Guide from Background and stop listening in SeedDive?",
+        "豆包连续语音打断后，为什么下一句没反应，怎么排查外接屏和停顿？"
       ],
       "tags": [
         "SeedDive",
@@ -19,8 +20,8 @@
         "voice control",
         "desktop agent"
       ],
-      "version": "0.5.3",
-      "updatedAt": "2026-12-16T08:18:42Z"
+      "version": "0.5.4",
+      "updatedAt": "2026-12-16T19:42:43Z"
     }
   ]
 }
