@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#fbfaf7">
+<title>SeedDive · 你开口，豆包动手。</title>
+<meta name="description" content="在 Mac 上，用中文说一句找到联系人，再用四句收藏西湖日落。两条可下载的 SeedDive 短动画，由 Starixs 制作。">
+<meta property="og:title" content="SeedDive · 你开口，豆包动手。">
+<meta property="og:description" content="用字节豆包 Seed 声控 Mac。看 7.6 秒通讯录示意，或 14.6 秒连续四轮的相册演示。">
+<meta property="og:image" content="https://starixs.github.io/SeedDive/gif/contacts.jpg">
+<link rel="icon" href="../mark.png">
+<style>
+:root{--paper:#fbfaf7;--text:#111b28;--dim:#5b6675;--line:#dbdedf;--ink:#192633;--accent:#f34a18;--soft:#eceeeec2;--active:#b93206}
+*{box-sizing:border-box}
+body{margin:0;color:var(--text);background:var(--paper);font:16px/1.6 -apple-system,BlinkMacSystemFont,'PingFang SC','Microsoft YaHei',sans-serif;-webkit-font-smoothing:antialiased}
+main{width:min(1200px,90vw);margin:auto}
+header,footer,.brand,.player-controls,.actions,.side nav,header nav,.download,.chapters button,.meta{display:flex;align-items:center}
+header,footer{justify-content:space-between;gap:20px}
+header{height:88px;border-bottom:1px solid var(--line)}
+a,button,input{color:inherit;cursor:pointer;text-decoration:none;-webkit-tap-highlight-color:transparent}
+button{line-height:inherit;font:inherit;border:0;background:none;padding:0}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid #2084cd;outline-offset:4px}
+svg{height:1.18em;width:1.18em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none;vertical-align:-.16em}
+.brand{letter-spacing:-1.4px;font-size:26px;font-weight:780;gap:10px}
+.brand img{height:36px;width:36px;border-radius:10px}.brand span{font-size:13px;letter-spacing:0;color:var(--dim);font-weight:480;margin-top:6px}
+header nav{gap:28px;font-size:15px;font-weight:550}
+header nav a{white-space:nowrap}
+a:hover{color:var(--active)}header nav a svg{margin-left:4px}
+.show{display:grid;grid-template-columns:minmax(0,1.36fr) minmax(365px,1fr);grid-template-areas:"player info";align-items:center;gap:clamp(34px,6vw,88px);padding:clamp(38px,5.7vh,74px) 0 clamp(28px,4vh,45px)}
+figure{grid-area:player;margin:0;min-width:0}
+.screen{position:relative;aspect-ratio:1;overflow:hidden;border-radius:24px;background:#cbdaf0;box-shadow:0 22px 36px -30px #20233358}
+.screen:has(:focus-visible){outline:3px solid #2084cd;outline-offset:5px}
+#surface{position:absolute;inset:0;width:100%;height:100%;outline:none}
+#surface svg{width:70px;height:70px;padding:22px;color:#fff;background:#0c1928b3;box-shadow:0 0 0 1px #ffffff80;border-radius:50%;backdrop-filter:blur(8px)}
+#surface[data-playing=true] svg,#surface[data-paused=true] svg{display:none}
+video,.screen img{width:100%;display:block;aspect-ratio:1;object-fit:contain}
+.player-controls{height:46px;margin:10px 2px 0;gap:14px;color:var(--ink)}
+.icon{font-size:18px;display:grid;place-items:center;min-width:28px;min-height:32px}
+.icon svg{width:20px;height:20px}.icon:hover{color:var(--active)}
+.fill{fill:currentColor;stroke:none}
+output{font:500 12px/1.2 ui-monospace,Menlo,monospace;letter-spacing:-.55px;white-space:nowrap;color:var(--dim)}
+input[type=range]{flex:1;min-width:40px;width:0;margin:0;padding:0;appearance:none;background:transparent;height:30px;--pct:0%;--r:linear-gradient(90deg,var(--accent) var(--pct),#d9dce0 var(--pct))}
+input::-webkit-slider-runnable-track{height:4px;background:var(--r);border-radius:8px}
+input::-moz-range-track{height:4px;background:var(--r);border-radius:8px}
+input::-webkit-slider-thumb{height:12px;width:12px;border-radius:50%;background:var(--accent);appearance:none;margin-top:-4px}
+input::-moz-range-thumb{height:12px;width:12px;border-radius:50%;background:var(--accent);border:0}
+.side{grid-area:info;min-width:0;padding-bottom:20px}
+.side nav{background:#edeeeb;border-radius:40px;padding:4px;width:fit-content;gap:3px}
+.side nav button{min-width:112px;display:flex;align-items:center;justify-content:center;padding:8px 19px;gap:8px;font-weight:600;font-size:15px;border-radius:40px;color:#535e69}
+.side nav button[aria-pressed=true]{color:white;background:var(--ink);box-shadow:0 2px 5px #101c2929}
+.side nav button[aria-pressed=false]:hover{background:white}
+.meta{gap:8px;margin:35px 0 12px;color:var(--dim);font-weight:560;font-size:14px}
+.meta svg{color:var(--accent);width:20px;height:20px}
+h1{font-size:clamp(38px,3.95vw,59px);font-weight:750;letter-spacing:-.055em;line-height:1.18;margin:0 0 16px;text-wrap:balance}
+h1 em{color:var(--accent);font-style:normal}
+.desc{font-size:16px;line-height:1.85;color:var(--dim);max-width:29em;margin:0}
+.chapters{border-top:1px solid var(--line);margin:24px 0 28px}
+.chapters button{gap:16px;width:100%;font-size:16px;font-weight:550;min-height:48px;border-bottom:1px solid var(--line);text-align:left}
+.chapters button span{flex:1}
+.chapters button i{font:450 13px ui-monospace,Menlo,monospace;letter-spacing:-.5px;font-style:normal;color:var(--dim)}
+.chapters button svg{width:16px;height:16px;opacity:0}
+.chapters button[aria-current=true] i,.chapters button[aria-current=true],.chapters button:hover{color:var(--active)}
+.chapters button[aria-current=true] svg,.chapters button:hover svg{opacity:1}
+.actions{gap:20px;flex-wrap:wrap;font-size:14px;font-weight:580}
+.download{background:var(--ink);color:white;border-radius:12px;padding:13px 19px;font-weight:650;font-size:16px;gap:9px}
+.download:hover{background:#314255;color:#fff}
+.download svg{color:#ff875e}
+.actions a:not(.download){color:var(--dim);text-decoration:underline;text-decoration-color:#aaaeb3;text-underline-offset:5px}
+.actions a:not(.download):hover{color:var(--active)}
+#spec{color:var(--dim);font-size:13px;margin:13px 0 0}
+footer{border-top:1px solid var(--line);font-size:14px;color:var(--dim);padding:21px 0 32px;flex-wrap:wrap}
+footer a{font-weight:560}footer div{display:flex;gap:20px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-height:880px) and (min-width:1001px){main{max-width:1110px}header{height:76px}.show{grid-template-columns:minmax(0,1.19fr) minmax(380px,1fr);padding:32px 0 17px;gap:6vw}h1{font-size:clamp(38px,3.6vw,52px)}.meta{margin:20px 0 7px}.chapters{margin:18px 0 20px}.chapters button{min-height:42px}.side{padding-bottom:12px}.player-controls{margin-top:4px}}
+@media(max-width:1000px){.show{grid-template-columns:minmax(0,1.12fr) minmax(315px,1fr);gap:34px}.side nav button{padding:7px 12px}.meta{margin:20px 0 10px}.actions{gap:15px}.chapters{margin:17px 0 20px}.chapters button{min-height:43px}.download{padding:12px 14px}.desc{font-size:15px}.screen{border-radius:19px}.side{padding-bottom:0}}
+@media(max-width:790px){
+main{width:min(580px,90vw)}header{height:68px;gap:10px}.brand{font-size:22px;gap:7px}.brand img{width:30px;height:30px;border-radius:8px}.brand span{display:none}
+header nav{font-size:14px;gap:15px}header nav a svg{margin-left:0;width:1em}
+.show{grid-template-columns:1fr;grid-template-areas:"switch" "player" "text";padding:20px 0 24px;gap:17px}
+.side{display:contents}.side nav{grid-area:switch;justify-self:center}.details{grid-area:text}
+.side nav button{padding:7px 18px;font-size:14px}.player-controls{margin:4px 1px 0;height:39px;gap:11px}.screen{border-radius:18px}
+.meta{margin:0 0 10px;font-size:13px}h1{font-size:clamp(30px,7.5vw,42px);margin-bottom:10px}h1 br{display:none}.desc{max-width:none;line-height:1.72}.chapters button{min-height:46px;font-size:15px}
+footer{gap:8px;font-size:13px}footer div{gap:12px}.actions{gap:20px}}
+@media(max-width:370px){.brand{font-size:19px}.brand img{height:26px;width:26px}header nav{font-size:12px;gap:12px}.actions{gap:13px;font-size:13px}.download{font-size:14px;gap:5px;padding:11px}.chapters button{gap:10px;font-size:14px}.player-controls{gap:8px}output{font-size:11px}.side nav button{padding:6px 12px}h1{font-size:27px}}
+</style>
+</head>
+<body>
+<svg aria-hidden="true" style="display:none" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+ <symbol id="pause" viewBox="0 0 24 24"><path d="M5 3h5v18H5zm9 0h5v18h-5z"/></symbol>
+ <symbol id="play" viewBox="0 0 24 24"><path d="M5 3Q5 1 7 2L22 11Q23 12 22 13L7 22Q5 23 5 21Z"/></symbol>
+ <symbol id="repeat" viewBox="0 0 24 24"><path d="M3 10a9 9 0 1 1 1 7M3 4v6h6"/></symbol>
+ <symbol id="down" viewBox="0 0 24 24"><path d="M12 2v13M6 9l6 6 6-6M3 16v5h18v-5"/></symbol>
+ <symbol id="wave" viewBox="0 0 24 24"><path d="M2 10v4m4-8v12M10 2v20M14 8v8m4-11v14m4-9v4" stroke-width="2.4"/></symbol>
+</svg>
+<main>
+<header>
+ <a class="brand" href="https://github.com/starixs/SeedDive"><img alt="" src="../mark.png">SeedDive <span>by Starixs</span></a>
+ <nav aria-label="项目链接"><a href="https://starixs.github.io/SeedDive/">有声演示</a><a href="https://github.com/starixs/SeedDive">GitHub <svg aria-hidden="true"><use href="#arrow"/></svg></a></nav>
+</header>
+<div class="show">
+ <figure>
+  <div class="screen">
+   <video muted playsinline webkit-playsinline loop preload="metadata" poster="contacts.jpg" aria-label="SeedDive 动画预览" id="film"></video>
+   <img hidden id="fallback" alt="当前示例的循环动图">
+   <button id="surface" type="button" aria-label="播放"><svg aria-hidden="true" class="fill"><use href="#play"/></svg></button>
+  </div>
+  <div class="player-controls">
+   <button class="icon" id="toggle" type="button" aria-label="播放"><svg class="fill" aria-hidden="true"><use href="#play"/></svg></button>
+   <input type="range" id="scrub" min="0" max="7.6" step="0.01" value="0" aria-label="播放进度">
+   <output id="time" aria-live="off">0.0 / 7.6 s</output>
+   <button class="icon" type="button" aria-label="从头播放" title="从头播放" id="restart"><svg aria-hidden="true"><use href="#repeat"/></svg></button>
+  </div>
+  <noscript><style>.screen,.player-controls,.side nav,.details{display:none!important}</style><img style="width:100%" src="contacts.gif" alt="找到林小满，标个星。"><img style="width:100%" src="album.gif" alt="搜杭州，开第二张，收藏并核对。"></noscript>
+ </figure>
+ <div class="side">
+  <nav aria-label="选择动图">
+   <button data-id="contacts" aria-pressed="true" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="2.8"/><path d="M7.8 17.3a4.5 4 0 0 1 8.4 0M2 8h3m-3 7h3"/></svg>通讯录</button>
+   <button data-id="album" aria-pressed="false" type="button"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="15.8" cy="9" r="1.5"/><path d="m3 16 5-5 5 5 3-3 5 5"/></svg>旅拍相册</button>
+  </nav>
+  <section class="details">
+   <div class="meta"><svg aria-hidden="true"><use href="#wave"/></svg>字节豆包 Seed 2.2 Turbo　×　Mac</div>
+   <h1 id="headline">一句话，<br>标个星<em>。</em></h1>
+   <p class="desc" id="desc"></p>
+   <div class="chapters" role="group" aria-label="点选动作，跳到对应时间"></div>
+   <div class="actions">
+    <a class="download" id="small" href="contacts.gif" download><svg aria-hidden="true"><use href="#down"/></svg>下载 GIF</a>
+    <a id="hd" href="contacts-hd.gif" download>高清 GIF</a>
+    <a id="mp4" href="contacts.mp4" download>静音 MP4</a>
+   </div>
+   <p id="spec"></p>
+  </section>
+ </div>
+</div>
+<footer><span>Starixs 独立制作　·　交互动效示意</span><div><a href="https://github.com/starixs/SeedDive/blob/main/docs/seeddive/DEMO.md">四轮实测记录</a><a href="https://github.com/starixs/SeedDive#install">在 Mac 上试试 ↗</a></div></footer>
+</main>
+<script>
+'use strict';
+const stories={
+ contacts:{title:'一句话，<br>标个星',duration:7.6,size:'0.91',label:'通讯录',desc:'「找到林小满，标个星。」留意右下角，黑色鼠标没动，橙色助手已经出发了。联系人均为虚构。',cues:[[0,'听到中文指令'],[1.86,'搜索「林小满」'],[3.48,'点亮星标，确认结果']]},
+ album:{title:'四句话，<br>收藏西湖日落',duration:14.6,size:'1.95',label:'相册四连',desc:'从 5 张照片中找到想要的那张，再打开收藏夹核对。按四轮语音实测结果重绘，已压缩等待时间。',cues:[[0,'帮我搜一下杭州的照片。'],[3.67,'请打开第二张照片。'],[6.08,'把这张加入收藏。'],[8.81,'打开我的收藏，我想看一下。']]}
+};
+const $=s=>document.querySelector(s),v=$('#film'),picture=$('#fallback'),bar=$('#scrub'),surface=$('#surface'),play=$('#toggle'),buttons=Array.from(document.querySelectorAll('button[data-id]'));
+if(location.protocol==='file:'){
+  const small=$('#small');small.lastChild.textContent='打开 GIF';
+  document.querySelectorAll('.actions a').forEach(a=>{a.target='_blank';a.rel='noopener'});
+}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let current,scene,chapters,anim=0,selected=-1;
+function refresh(){
+ surface.dataset.paused=String(v.paused&&v.currentTime>0.01);
+ const t=v.currentTime||0;
+ bar.value=String(Math.min(t,scene.duration));bar.style.setProperty('--pct',Math.min(100,t*100/scene.duration)+'%');
+ $('#time').textContent=t.toFixed(1)+' / '+scene.duration+' s';
+ let index=0;scene.cues.forEach(([s],i)=>{if(t+1/60>=s)index=i});
+ if(index!==selected){chapters.forEach((e,i)=>e.setAttribute('aria-current',String(i===index)));selected=index}
+}
+function step(){refresh();if(!v.paused&&!v.ended)anim=requestAnimationFrame(step)}
+function state(){
+ let p=!v.paused&&!v.ended;
+ [play,surface].forEach(e=>e.setAttribute('aria-label',p?'暂停':'播放'));
+ surface.dataset.playing=String(p);surface.dataset.paused=String(!p&&v.currentTime>0.01);play.querySelector('use').setAttribute('href',p?'#pause':'#play');
+ cancelAnimationFrame(anim);step()
+}
+function resume(){v.play().catch(()=>state())}
+function gotoTime(t){v.currentTime=t;refresh();resume()}
+function choose(id,manual=false){
+ if(current===id){if(manual)gotoTime(0);return}
+ current=id;scene=stories[id];selected=-1;
+ v.pause();v.hidden=false;picture.hidden=true;surface.hidden=false;$('.player-controls').hidden=false;
+ buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.id===id)));
+ $('#headline').innerHTML=scene.title+'<em>。</em>';$('#desc').textContent=scene.desc;
+ $('#spec').textContent=scene.duration+' 秒  ·  600 × 600  ·  '+scene.size+' MB　/　高清版 960 × 960';
+ [['#small','.gif',''],['#hd','-hd.gif','-高清'],['#mp4','.mp4','']].forEach(([k,s,hl])=>{
+  const a=$(k);a.href=id+s;a.download='SeedDive-'+scene.label+hl+s.slice(-4)
+ });
+ $('.chapters').replaceChildren();
+ chapters=scene.cues.map(([t,words])=>{
+   const e=document.createElement('button');e.type='button';
+   e.innerHTML='<i>'+t.toFixed(1).padStart(4,'0')+'s</i><span></span><svg aria-hidden="true" class="fill"><use href="#play"/></svg>';
+   e.querySelector('span').textContent=words;e.onclick=()=>gotoTime(t);
+   $('.chapters').appendChild(e);return e
+ });
+ bar.max=scene.duration;v.poster=id+'.jpg';v.setAttribute('aria-label',scene.label+'交互示意，静音');
+ v.src=id+'.mp4';v.muted=true;v.load();state();
+ if(!reduced.matches||manual)resume();
+}
+v.addEventListener('error',()=>{
+ v.hidden=true;picture.src=current+'.gif';picture.hidden=false;surface.hidden=true;$('.player-controls').hidden=true;
+ chapters.forEach(c=>c.disabled=true)
+});
+v.onplay=state;v.onpause=state;v.onloadedmetadata=refresh;v.onseeked=refresh;v.ontimeupdate=refresh;
+play.onclick=surface.onclick=()=>v.paused?resume():v.pause();
+$('#restart').onclick=()=>gotoTime(0);
+bar.oninput=()=>{v.currentTime=Math.min(Number(bar.value),scene.duration-0.04);refresh()};
+buttons.forEach(b=>b.onclick=()=>{const id=b.dataset.id;if(location.hash!=='#'+id)history.replaceState(null,'','#'+id);choose(id,true)});
+const readHash=()=>choose(location.hash==='#album'?'album':'contacts');
+window.addEventListener('hashchange',readHash);
+readHash();
+</script>
+</body>
+</html>
