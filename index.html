@@ -1,49 +1,66 @@
 <!doctype html>
-<html lang="zh-Hans">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#0b1824">
-<title>SeedDive · 四句中文，声控 Mac | Starixs</title>
-<meta name="description" content="用字节豆包 Seed 搜索杭州照片，打开第二张，收藏并核对。Freefall 贡献者发起的独立项目，源码公开，限非商业使用。">
-<meta property="og:title" content="SeedDive · 四句中文，声控 Mac">
-<meta property="og:description" content="字节豆包 Seed 驱动，连续四轮实测，38.5 秒有声演示。">
-<meta property="og:image" content="https://starixs.github.io/SeedDive/poster.jpg">
-<link rel="icon" href="mark.png">
-<style>
-:root{color-scheme:dark;--b:#0b1824;--cream:#faf7ed;--d:#b5c9cd;--a:#ff774d;--l:#314452}*{box-sizing:border-box}body{background:var(--b);color:var(--cream);font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",Arial,sans-serif;margin:0;line-height:1.55}main{width:min(1400px,92%);margin:0 auto}a{color:inherit;text-underline-offset:.28em}header,footer,.word{display:flex;align-items:center}header,footer{justify-content:space-between;gap:22px;flex-wrap:wrap}header{height:90px;border-bottom:1px solid var(--l)}.word{gap:9px;font-size:24px;letter-spacing:-.04em;font-weight:730;text-decoration:none}.word img{width:42px;height:42px;margin-left:-6px}.word span{font-size:15px;font-weight:500;letter-spacing:0;color:var(--d);padding-left:14px;margin-left:4px;border-left:1px solid var(--l)}.repo{display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-size:15px;font-weight:600}.repo:hover,.links a:hover,footer a:hover{color:var(--a)}.lede{display:flex;align-items:flex-end;justify-content:space-between;gap:22px;flex-wrap:wrap;padding:43px 0 34px}h1{font-size:clamp(38px,4.5vw,74px);line-height:1.13;letter-spacing:-.055em;margin:0}h1 em{font-style:normal;color:var(--a)}.meta{color:var(--d);font-size:16px;margin:0}.media{display:grid;grid-template-columns:minmax(0,3fr) minmax(290px,1fr);gap:3.7%;align-items:center}.player{border-radius:18px;position:relative;overflow:hidden;background:#06131f;box-shadow:0 20px 60px #04080e4f;isolation:isolate}video{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;max-height:77vh}.start{position:absolute;inset:0;border:0;outline-offset:-6px;background:#0b18241b;display:grid;place-items:center;color:var(--b);cursor:pointer}.start b{width:74px;height:74px;border-radius:50%;display:grid;place-items:center;background:var(--cream);box-shadow:0 0 0 9px #ffffff4d;transition:transform .24s}.start svg{margin-left:4px}.start:hover b{transform:scale(1.08)}.start[hidden]{display:none}.chapters{align-self:center}.cap{font-size:13px;letter-spacing:.06em;color:var(--d);margin-bottom:12px}.part{color:var(--cream);background:none;border:none;border-top:1px solid var(--l);display:flex;align-items:center;gap:20px;width:100%;padding:21px 2px;text-align:left;cursor:pointer;font-family:inherit;font-size:21px;font-weight:620;line-height:1.45}.part:last-child{border-bottom:1px solid var(--l)}.part small{display:block;font-weight:400;color:var(--d);font-size:14px;margin-top:5px}.part i{font:500 14px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;color:var(--a);flex:0 0 auto}.part[aria-current="true"],.part:hover{color:var(--a)}button:focus-visible,a:focus-visible{outline:3px solid #9eefd1;outline-offset:5px}.footnote{font-size:15px;line-height:1.8;color:var(--d);max-width:1020px;margin:29px 0}.links{display:flex;flex-wrap:wrap;align-items:center;gap:24px;font-size:16px;margin:26px 0 48px}.links a{font-weight:570}.links .cta{background:var(--cream);color:var(--b);text-decoration:none;padding:12px 22px;border-radius:40px}.links .cta:hover{color:var(--b);background:#ffac87}footer{font-size:14px;color:var(--d);border-top:1px solid var(--l);padding:24px 0 40px}footer p{margin:0}#fallback{padding:24px}
-@media(max-width:1100px){.part{font-size:19px;padding:13px 0;gap:14px}.part small{font-size:13px}.media{gap:25px}}@media(max-width:900px){.media{grid-template-columns:1fr}.chapters{display:grid;grid-template-columns:1fr 1fr;column-gap:20px}.cap{grid-column:1/-1}.part:last-child{border-bottom:0}.lede{gap:10px;padding:30px 0 22px}.footnote{margin-top:16px}}@media(max-width:640px){main{width:calc(100% - 36px)}header{height:67px;gap:6px}.word{font-size:19px;gap:5px}.word img{width:34px;height:34px}.word span{font-size:13px;padding-left:7px;margin-left:3px}.repo,.meta{font-size:13px}.lede{padding:20px 0}h1{font-size:clamp(29px,8.3vw,45px)}.player{width:min(100%,40.4vh);margin:0 auto;border-radius:16px}video{aspect-ratio:9/16;max-height:72vh}.start b{width:58px;height:58px}.chapters{column-gap:15px;row-gap:4px}.part{gap:7px;align-items:flex-start;font-size:16px;display:grid;justify-content:start}.part small{font-size:13px}.part i{font-size:12px}.cap,.footnote,.links{font-size:14px}.links{gap:16px;margin:19px 0 30px}.links .cta{padding:10px 16px}footer{font-size:13px;gap:10px}}
-@media(prefers-reduced-motion:reduce){*{transition:none!important}}
-</style></head>
-<body><main><header>
-<a href="https://github.com/starixs/SeedDive" class="word"><img alt="" src="mark.png">SeedDive<span>Starixs</span></a>
-<a class="repo" href="https://github.com/starixs/SeedDive">查看 GitHub 源码 ↗</a>
-</header>
-<section class="lede"><h1>四句中文<em>，</em>声控 Mac。</h1><p class="meta">字节豆包 Seed 2.2 Turbo　·　四轮实测　·　38.5 秒</p></section>
-<div class="media">
-<div class="player">
-<video id="film" controls preload="metadata" playsinline webkit-playsinline poster="poster.jpg" aria-label="四句中文操作旅拍演示相册，有声视频，内嵌中文字幕">
-<source src="portrait.mp4" type="video/mp4" media="(max-width: 640px)"><source src="demo.mp4" type="video/mp4">
-</video>
-<button type="button" id="start" class="start" aria-label="有声播放演示"><b><svg width="35" height="35" viewBox="0 0 36 36" fill="currentColor" aria-hidden="true"><path d="M9 5Q9 2 12 4L32 16Q35 18 32 20L12 32Q9 34 9 31Z"/></svg></b></button>
-<p id="fallback" hidden>视频暂时无法加载，可从 <a href="https://github.com/starixs/SeedDive/releases/latest">GitHub 发布页</a>下载。</p>
+<html lang="zh-Hans"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#fbfaf7">
+<title>SeedDive｜用豆包语音控制 Mac 的中文桌面助手</title>
+<meta name="description" content="SeedDive 是 Starixs 基于 Freefall 发布的 macOS 桌面助手。用普通话让字节豆包 Seed 2.2 Turbo 看共享应用、指引操作或点击输入。含安装指南、权限说明和四轮实测。">
+<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1">
+<link rel="canonical" href="https://starixs.github.io/SeedDive/">
+<link rel="alternate" hreflang="zh-Hans" href="https://starixs.github.io/SeedDive/">
+<link rel="alternate" hreflang="en" href="https://starixs.github.io/SeedDive/en/">
+<link rel="alternate" hreflang="x-default" href="https://starixs.github.io/SeedDive/">
+<link rel="icon" type="image/png" sizes="512x512" href="mark.png">
+<link rel="apple-touch-icon" href="mark.png">
+<link rel="sitemap" type="application/xml" href="https://starixs.github.io/SeedDive/sitemap.xml">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="SeedDive">
+<meta property="og:url" content="https://starixs.github.io/SeedDive/">
+<meta property="og:title" content="SeedDive｜用豆包语音控制 Mac 的中文桌面助手">
+<meta property="og:description" content="SeedDive 是 Starixs 基于 Freefall 发布的 macOS 桌面助手。用普通话让字节豆包 Seed 2.2 Turbo 看共享应用、指引操作或点击输入。含安装指南、权限说明和四轮实测。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://starixs.github.io/SeedDive/assets/seeddive-share.png">
+<meta property="og:image:alt" content="SeedDive · 用字节豆包 Seed 语音控制 Mac">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="SeedDive｜用豆包语音控制 Mac 的中文桌面助手">
+<meta name="twitter:description" content="SeedDive 是 Starixs 基于 Freefall 发布的 macOS 桌面助手。用普通话让字节豆包 Seed 2.2 Turbo 看共享应用、指引操作或点击输入。含安装指南、权限说明和四轮实测。">
+<meta name="twitter:image" content="https://starixs.github.io/SeedDive/assets/seeddive-share.png">
+<link rel="stylesheet" href="assets/seed.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://starixs.github.io/SeedDive/#starixs","name":"Starixs","alternateName":"智码星图","url":"https://github.com/starixs"},{"@type":"SoftwareSourceCode","@id":"https://starixs.github.io/SeedDive/#source","name":"SeedDive","url":"https://starixs.github.io/SeedDive/","codeRepository":"https://github.com/starixs/SeedDive","description":"SeedDive 是 Starixs 基于 Freefall 发布的 macOS 桌面助手。用普通话让字节豆包 Seed 2.2 Turbo 看共享应用、指引操作或点击输入。含安装指南、权限说明和四轮实测。","author":{"@id":"https://starixs.github.io/SeedDive/#starixs"},"programmingLanguage":["Swift","Python"],"runtimePlatform":"macOS 14+","license":"https://github.com/starixs/SeedDive/blob/main/NOTICE.md","version":"0.5.3","isBasedOn":"https://github.com/walidboulanouar/freefall","sameAs":["https://github.com/starixs/SeedDive"],"image":"https://starixs.github.io/SeedDive/assets/seeddive-share.png"},{"@type":"WebPage","@id":"https://starixs.github.io/SeedDive/#page","url":"https://starixs.github.io/SeedDive/","inLanguage":"zh-Hans","name":"SeedDive｜用豆包语音控制 Mac 的中文桌面助手","description":"SeedDive 是 Starixs 基于 Freefall 发布的 macOS 桌面助手。用普通话让字节豆包 Seed 2.2 Turbo 看共享应用、指引操作或点击输入。含安装指南、权限说明和四轮实测。","about":{"@id":"https://starixs.github.io/SeedDive/#source"},"publisher":{"@id":"https://starixs.github.io/SeedDive/#starixs"},"mainEntity":{"@id":"https://starixs.github.io/SeedDive/#source"}}]}</script>
+</head><body><a class="skip" href="#main">跳到正文</a>
+<header class="shell top">
+<a class="word" href="./"><img width="35" height="35" src="mark.png" alt="">SeedDive<span>by Starixs</span></a>
+<nav aria-label="主导航"><a href="install/">安装</a><a href="how-it-works/">原理</a><a href="demo/">实测</a><a href="gif/">动图</a></nav>
+<div class="tools"><a href="en/" class="locale">English</a><a href="https://github.com/starixs/SeedDive" class="github">GitHub<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg></a></div></header><main id="main"><section class="shell hero">
+<div class="copy">
+<div class="eyeline"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M2 10v4m4-8v12M10 2v20M14 8v8m4-11v14m4-9v4" stroke-width="2.4"/></svg> 字节豆包 Seed 2.2 Turbo</div>
+<h1>SeedDive<span class="period">.</span><span class="second">用中文语音控制 Mac</span></h1>
+<p>SeedDive 是一款由字节豆包 Seed 2.2 Turbo 驱动的 macOS 桌面助手。用普通话告诉它你想做什么，它看着你共享的应用，指出按钮、预演步骤，或直接帮你点击和输入。</p>
+<div class="actions"><a href="install/" class="btn solid">在 Mac 上安装<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a><a href="demo/" class="btn quiet">看 38.5 秒实测<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></svg></a></div>
+<div class="tiny">macOS 14+ <b>·</b> 自备方舟 API Key <b>·</b> <a href="https://github.com/starixs/SeedDive/blob/main/NOTICE.md">新增部分限非商用</a></div>
 </div>
-<nav class="chapters" aria-label="按步骤观看">
-<div class="cap">点选一句，从这里开始播放</div>
-<button class="part" data-t="4.5"><i>00:04</i><span>搜杭州照片<small>从 5 张里找出 3 张</small></span></button>
-<button class="part" data-t="10.5"><i>00:10</i><span>打开第二张<small>看见《西湖日落》</small></span></button>
-<button class="part" data-t="16"><i>00:16</i><span>加入收藏<small>按钮变成「已收藏」</small></span></button>
-<button class="part" data-t="21.5"><i>00:21</i><span>打开收藏夹<small>确认只收藏了这张照片</small></span></button>
-</nav></div>
-<p class="footnote">同一次连续对话，四句合成普通话，真实模型执行。画面来自独立的 macOS 演示相册。配音和旅行图片由 AI 生成，等待时间已剪短。相册仅用于这次演示。</p>
-<div class="links"><a href="gif/" class="cta">看新版 GIF 动图</a><a class="cta" href="https://github.com/starixs/SeedDive#install">在 Mac 上试试</a><a href="https://github.com/starixs/SeedDive/blob/main/docs/seeddive/DEMO.md">核对实测结果</a><a href="demo.mp4" download="SeedDive-720p.mp4">下载横版</a><a href="portrait.mp4" download="SeedDive-vertical.mp4">下载竖版</a></div>
-<footer><p>来自 <a href="https://github.com/walidboulanouar/freefall/graphs/contributors">Freefall 贡献者</a>　·　Starixs 独立发布</p><a href="https://github.com/starixs/SeedDive/blob/main/NOTICE.md">源码公开，限非商业使用 ↗</a></footer>
-</main><script>
-const video=document.querySelector('#film'), start=document.querySelector('#start'),fallback=document.querySelector('#fallback'),chapters=[...document.querySelectorAll('.part')];
-if(matchMedia('(max-width: 640px)').matches)video.poster='poster-v.jpg';
-function playAt(t){if(t!=null)video.currentTime=t;start.hidden=true;video.play().catch(()=>{start.hidden=false})}
-start.onclick=()=>playAt(video.ended?0:null);video.addEventListener('play',()=>start.hidden=true);
-video.addEventListener('ended',()=>{start.hidden=false});
-video.addEventListener('timeupdate',()=>chapters.forEach((c,i)=>{c.setAttribute('aria-current',String(video.currentTime>=+c.dataset.t && video.currentTime<(+(chapters[i+1]?.dataset.t??28))))}));
-chapters.forEach(b=>b.onclick=()=>playAt(+b.dataset.t));
-video.addEventListener('error',()=>{start.hidden=true;fallback.hidden=false});
-</script></body></html>
+<figure class="clip" aria-label="给 Mac 的一句话">
+<div class="preview">
+<video muted playsinline loop preload="metadata" width="600" height="600" poster="gif/contacts.jpg" id="preview" controls aria-label="听到「找到林小满，标个星」后，橙色助手查找联系人并点亮星标。">
+<source src="gif/contacts.mp4" type="video/mp4"></video>
+<button type="button" id="motion" hidden aria-label="暂停动画"><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M5 4h5v16H5zm9 0h5v16h-5z" fill="currentColor" stroke="none"/></svg><svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M6 4q0-2 2-1l13 8q2 1 0 2L8 21q-2 1-2-1Z" fill="currentColor" stroke="none"/></svg></button></div>
+<figcaption><span>通讯录交互示意 · 虚构联系人</span><a href="gif/">查看两条动图<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></figcaption></figure>
+</section>
+<section id="modes" class="shell section modes">
+<div class="headrow"><div class="index"><span>01</span>工作模式</div><div><h2>你来决定，哪一步交给豆包。</h2><p>同样一句搜索指令，换一种模式，鼠标和键盘的控制权就不同。</p></div></div>
+<div class="modelist"><article class="mode"><h3><i>01</i>指导</h3><blockquote>「请指出搜索按钮，不要点击。」</blockquote><p>豆包指出控件的位置，点击留给你。适合第一次用陌生软件。</p></article><article class="mode"><h3><i>02</i>预演</h3><blockquote>「演示一下怎么搜索苹果。」</blockquote><p>先看它打算点哪里、输入什么。预演不会向目标应用提交键鼠操作。</p></article><article class="mode"><h3><i>03</i>后台</h3><blockquote>「搜一下杭州，再打开第二张照片。」</blockquote><p>通过辅助功能或定向事件操作共享应用，真实鼠标可以留在原处。部分网页和自绘控件可能不支持。</p></article><article class="mode"><h3><i>04</i>前台</h3><blockquote>「点击第三项，只点一次。」</blockquote><p>单独开启前台授权后，助手可使用真实键鼠。让目标窗口保持在最前面，随时准备接管。</p></article></div>
+<div class="subrow"><a href="how-it-works/">看看一句话如何变成一次点击<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+</section>
+<section class="feature"><div class="shell feature-inner">
+<a href="demo/" class="travel"><img loading="lazy" width="1280" height="851" src="demo/gallery-4.jpg" alt="演示相册的我的收藏页，显示唯一一张《西湖日落》"></a>
+<div><div class="index"><span>02</span>同一会话 · 四轮实测</div>
+<h2>「打开第二张照片。」<br>第二张，指的是哪张？</h2>
+<p>先从 5 张照片里筛出 3 张杭州照片。这时说「打开第二张照片」，豆包打开的是筛选后的《西湖日落》。再说「把这张加入收藏」「打开我的收藏」，最后核对收藏夹里只有这一张。</p>
+<p class="fine">合成普通话驱动独立的 Mac 演示相册。实测按控件状态核对，视频已剪短等待时间。</p>
+<a href="demo/" class="btn light">逐步看画面和用时<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div></div></section>
+<section class="shell section common" id="faq"><div class="qa-title"><div class="index"><span>03</span>常见问题</div><h2>开始之前</h2>
+<p>先在测试窗口试一句，确认共享范围，再决定要不要开麦。</p>
+<a href="install/" class="line-link">查看安装与权限设置<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h15m-6-6 6 6-6 6"/></svg></a></div>
+<div><details><summary>没有 ChatGPT 订阅，可以用豆包控制 Mac 吗？<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>可以。选择 Doubao (Ark)，准备一把火山方舟北京地域 API Key，确认有权调用 <code>doubao-seed-2-2-turbo-261215</code>。无需 OpenAI API Key 或 ChatGPT 订阅。方舟按模型用量计费，指导和预演也可能消耗额度。</p></details><details><summary>SeedDive、Freefall 和 OpenAI Skydive 有什么关系？<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>SeedDive 是 Starixs 基于 <a href="https://github.com/walidboulanouar/freefall">Freefall</a> 独立发布的中文桌面助手，提供豆包适配、中文浮窗和按句连续语音。它面向想用国产模型体验类似 OpenAI Skydive 语音桌面操作的 Mac 用户。安装后仍显示 Freefall。<a href="https://github.com/starixs/SeedDive/blob/main/README.md#credits">查看上游贡献记录</a>。</p></details><details><summary>可以只让豆包看到一个应用吗？<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>可以。新安装时可能默认共享整个屏幕。请先选「只共享一个应用」，核对目标再同意。同一应用的多个窗口都可能被采集。任务中的画面、控件文字、指令和语音可能发送给方舟。<a href="how-it-works/#privacy">查看数据去向</a>。</p></details><details><summary>说到一半改主意，怎么打断它？<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>检测到新语音时，助手会尝试打断尚未完成的操作。单独说「请停一下」可以取消当前轮。想同时关麦，点浮窗「停止」。已经执行的动作不能自动撤销。</p></details><details><summary>代码开源吗？可以商用吗？<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="M4 12h16m-8-8v16"/></svg></summary><p>SeedDive 公开源码。Starixs 有权许可的新增部分使用 PolyForm Noncommercial 1.0.0，未经另行授权不得商用。上游 Freefall 及此前已授予的 MIT 权利继续有效。<a href="https://github.com/starixs/SeedDive/blob/main/NOTICE.md">查看许可范围</a>。</p></details></div></section></main><footer class="shell end">
+<div><a href="https://github.com/starixs">Starixs</a> · 基于 <a href="https://github.com/walidboulanouar/freefall">Freefall</a> · <a href="https://github.com/starixs/SeedDive/releases/tag/v0.5.3-nc.1">v0.5.3</a></div>
+<nav aria-label="页脚"><a href="https://github.com/starixs/SeedDive/blob/main/SECURITY.md">隐私和安全</a><a href="https://github.com/starixs/SeedDive/blob/main/NOTICE.md">许可范围</a><a href="llms.txt">项目事实</a><a href="https://github.com/starixs/SeedDive/issues">反馈<svg viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" fill="none" aria-hidden="true"><path d="m5 19 14-14M6 5h13v13"/></svg></a></nav></footer><script defer src="assets/seed.js"></script></body></html>
